@@ -3,9 +3,7 @@
 *All Contributors at the level of a GitHub Organisation*
 
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-7-orange.svg?style=flat-square)](#contributors-) <!-- ALL-CONTRIBUTORS-BADGE:END -->
-
-[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![All Contributors](https://img.shields.io/badge/all_contributors-7-orange.svg?style=flat-square)](#contributors-) <!-- ALL-CONTRIBUTORS-BADGE:END --> [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
 
 ## Introduction and project goals
 
@@ -35,15 +33,57 @@ This project will provide a way to fetch all of the `.all-contributorsrc` files 
 | `base_branch` | The name of the branch on the target repo to open pull requests against. Defaults to: `main`. | no |
 | `head_branch` | A prefix to prepend to head branches when opening pull requests. Defaults to: `merged-all-contributors`. | no |
 
-### CLI Usage
+### Example usage in GitHub Actions
 
-The tool can also be run standalone outside of GitHub Actions:
+Create a workflow file in the `.github/workflows/` folder of your chosen target repo.
+You could name it `merge-all-contributors.yaml`.
+The contents of this file will look something like the below.
 
-```console
-all-all-contributors MY_ORG MY_REPO --repo-dir /path/to/local/clone
+```yaml
+name: Merge all contributors across the organisation
+
+on:
+  # Permits manual triggering from GitHub Actions web UI
+  workflow_dispatch:
+  # Permits other workflows to trigger this one. E.g. a workflow triggered on
+  # changes to .all-contributorsrc in other repo could call this one to
+  # immediately update the merged contributors table
+  workflow_call:
+  # Run the job regularly to pick up changes across your org
+  schedule:
+    # See https://crontab.guru for a cron schedule expression editor
+    - cron: "0 0 * * 1-5" # run every workday at midnight
+
+jobs:
+  merge-contributors:
+    runs-on: ubuntu-latest
+
+    # See next section for discussion of permissions
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@{VERSION}
+        with:
+          # Or replace with a PAT stored in secrets if using that option.
+          # See a later section for discussion.
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Set some git config so that commits and pull requests are properly
+      # attributed. If using a GitHub PAT, set this info to the owner of the PAT.
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - uses: the-turing-way/all-all-contributors@{VERSION}
+        with:
+          organisation: YOUR_ORG_NAME
+          target_repo: TARGET_REPO
+          github_token: ${{ secrets.GITHUB_TOKEN }} # or your PAT
 ```
 
-All action inputs are also available as CLI arguments. Use `--help` for details. The `--repo-dir` option (env: `INPUT_REPO_DIR`) specifies the path to the local clone of the target repository (defaults to `.`).
+**Note:** Any other input named in the table above can be appended to the `with` list to override defaults.
 
 ### Permissions
 
@@ -68,13 +108,13 @@ By default, GitHub Actions is not permitted to create or approve pull requests. 
 4. Check the box **"Allow GitHub Actions to create and approve pull requests"**
 5. Click **Save**
 
-**Note:** If your repository is part of an organization, this setting may be controlled at the organization level. Organization owners can configure this in the organization's **Settings** → **Actions** → **General** settings. If the organization policy prevents this, see the alternative solution below.
+**Note:** If your repository is part of an organisation, this setting may be controlled at the organisation level. Organisation owners can configure this in the organisation's **Settings** → **Actions** → **General** settings. If the organisation policy prevents this, see the alternative solution below.
 
 Without this setting enabled, the action will fail with a 403 error when attempting to create a pull request.
 
 #### Alternative: Using a Personal Access Token (PAT)
 
-If you cannot enable GitHub Actions to create pull requests (due to organization policies or security requirements), you can use a Personal Access Token instead:
+If you cannot enable GitHub Actions to create pull requests (due to organisation policies or security requirements), you can use a Personal Access Token instead:
 
 1. **Create a PAT:**
    - Go to GitHub **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (classic)**
@@ -92,7 +132,7 @@ If you cannot enable GitHub Actions to create pull requests (due to organization
 
 3. **Update your workflow to use the PAT:**
    ```yaml
-   - uses: the-turing-way/all-all-contributors@main
+   - uses: the-turing-way/all-all-contributors@{VERSION}
      with:
        organisation: your-org-name
        target_repo: your-repo-name
@@ -100,6 +140,16 @@ If you cannot enable GitHub Actions to create pull requests (due to organization
    ```
 
 **Security Note:** Personal Access Tokens have broader permissions than `GITHUB_TOKEN`. Only use this approach if the GitHub Actions setting cannot be enabled, and ensure the PAT is stored securely as a repository secret.
+
+### CLI Usage
+
+The tool can also be run standalone outside of GitHub Actions:
+
+```console
+all-all-contributors MY_ORG MY_REPO --repo-dir /path/to/local/clone
+```
+
+All action inputs are also available as CLI arguments. Use `--help` for details. The `--repo-dir` option (env: `INPUT_REPO_DIR`) specifies the path to the local clone of the target repository (defaults to `.`).
 
 ## Versioning and Releases
 
