@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           # renovate: datasource=python-version depName=python
-          python-version: "3.13"
+          python-version: "3.15"
 
       - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
 
