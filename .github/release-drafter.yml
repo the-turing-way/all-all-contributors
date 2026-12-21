@@ -2,52 +2,40 @@ name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 
 categories:
+  - title: '💥 Breaking Changes'
+    semver-increment: major
+    when:
+      conventional:
+        breaking: true
+
   - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
+    semver-increment: minor
+    when:
+      conventional:
+        type: feat
+
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
-  - title: '📖 Documentation'
-    labels:
-      - 'documentation'
-      - 'docs'
-  - title: '🧰 Maintenance'
-    labels:
-      - 'chore'
-      - 'dependencies'
-      - 'ci'
+    semver-increment: patch
+    when:
+      conventional:
+        type: fix
 
-category-template: '### $TITLE'
+  - title: '🔧 Maintenance'
+    semver-increment: patch
+    when:
+      conventional:
+        types:
+          - chore
+          - docs
+          - refactor
+          - test
+          - ci
+          - build
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+  - title: 'Other Changes'
+    semver-increment: patch
 
-change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels:
-      - 'major'
-      - 'breaking'
-  minor:
-    labels:
-      - 'minor'
-      - 'feature'
-      - 'enhancement'
-  patch:
-    labels:
-      - 'patch'
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
-      - 'documentation'
-      - 'docs'
-      - 'chore'
-      - 'dependencies'
-  default: patch
+change-template: '- $TITLE (#$NUMBER)'
 
 template: |
   ## Changes
