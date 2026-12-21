@@ -43,10 +43,10 @@ After PRs are merged to `main`, the [draft-release workflow](../.github/workflow
 4. Review the auto-generated changelog
 5. Make note of the version number for the next step
 
-**Version number is determined by PR labels:**
-- `breaking`, `major` → Major version bump (v2.0.0)
-- `feature`, `enhancement` → Minor version bump (v1.3.0)
-- `fix`, `bug`, `docs`, `chore` → Patch version bump (v1.2.4)
+**Version number is determined by [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/#summary):**
+- `<type>!` (trailing exclamation point) → Major version bump (v2.0.0)
+- `feat` → Minor version bump (v1.3.0)
+- `fix`, `bug`, `docs`, `chore`, `refactor`, `test`, `ci`, `build` → Patch version bump (v1.2.4)
 
 ### Step 2: Update action.yaml
 
