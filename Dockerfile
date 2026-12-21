@@ -12,9 +12,9 @@ COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/all-contributors-cli/dist/cli.js /usr/local/bin/all-contributors \
     && chmod +x /usr/local/bin/all-contributors
 
-# Install git
+# Install git and Node.js runtime dependencies
 RUN apt-get update \
-  && apt-get install --yes --no-install-recommends git \
+  && apt-get install --yes --no-install-recommends git libatomic1 \
   && rm -rf /var/lib/apt/lists/*
 
 # Create and set the 'app' working directory
