@@ -39,7 +39,7 @@ jobs:
 
       - name: Deploy docs
         uses: peaceiris/actions-gh-pages@v4
-        if: ${{ github.event_name }} == 'push' && ${{ github.ref }} == 'main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
