@@ -8,3 +8,4 @@ tests
 # Files to be ignored
 .all-contributorsrc
 mkdocs.yml
+renovate.json

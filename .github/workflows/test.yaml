@@ -19,6 +19,7 @@ jobs:
       - name: Setup Python v3.15
         uses: actions/setup-python@v7
         with:
+          # renovate: datasource=python-version depName=python
           python-version: "3.15"
 
       - name: Install hatch
