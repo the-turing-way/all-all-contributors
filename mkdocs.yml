@@ -4,6 +4,7 @@ nav:
   - Workflow Overview: diagrams.md
   - Developer Guide:
     - Documentation: developer/documentation.md
+    - Release Workflow: developer/RELEASE.md
   - License: license.md
 repo_url: https://github.com/RayStick/all-all-contributors
 repo_name: all-all-contributors
