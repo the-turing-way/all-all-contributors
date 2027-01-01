@@ -1,10 +1,10 @@
 # Stage 1: Install all-contributors-cli
-FROM node:25-slim AS builder
+FROM node:26-slim AS builder
 ARG ALL_CONTRIBUTORS_VERSION=6.26.1
 RUN npm install -g all-contributors-cli@${ALL_CONTRIBUTORS_VERSION}
 
 # Stage 2: Python runtime
-FROM python:3.15.2-slim
+FROM python:3.15.3-slim
 
 # Copy node binary + all-contributors artifacts from builder
 COPY --from=builder /usr/local/bin/node /usr/local/bin/node
