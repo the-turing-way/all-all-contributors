@@ -35,7 +35,7 @@ categories:
   - title: 'Other Changes'
     semver-increment: patch
 
-change-template: '- $CHANGE_TITLE (#$CHANGE_NUMBER)'
+change-template: '- $CHANGE_TITLE (#$PR_NUMBER)'
 
 template: |
   ## Changes
